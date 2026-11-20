@@ -21,6 +21,14 @@ jobs:
             curl -fsSL --retry 3 -A "Mozilla/5.0" "https://xdesignbuild.com$p" -o "photo-originals$p" || echo "FAILED $p"
           done < .github/photo-list.txt
           find photo-originals -type f | wc -l
+      - name: Font
+        run: |
+          mkdir -p photo-originals/fonts
+          for w in 600 700 800; do
+            curl -fsSL "https://cdn.jsdelivr.net/fontsource/fonts/archivo@latest/latin-$w-normal.woff2" -o "photo-originals/fonts/archivo-latin-$w.woff2" || echo "FAILED font $w"
+          done
+          curl -fsSL "https://raw.githubusercontent.com/Omnibus-Type/Archivo/master/OFL.txt" -o photo-originals/fonts/OFL.txt || echo "FAILED license"
+          ls -la photo-originals/fonts
       - name: Commit
         run: |
           git config user.name "github-actions"
