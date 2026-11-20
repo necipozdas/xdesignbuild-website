@@ -1,0 +1,33 @@
+# Uploads public_html/ to Hostinger whenever main changes.
+# Only uploads new or changed files. It never deletes files it did not upload itself,
+# so quote.php and the /wp-content/uploads/ photos already on the server are left alone.
+#
+# One-time setup (GitHub repo -> Settings -> Secrets and variables -> Actions -> New repository secret):
+#   FTP_SERVER    e.g. ftp.xdesignbuild.com   (Hostinger hPanel -> Files -> FTP Accounts)
+#   FTP_USERNAME  the FTP username from the same page
+#   FTP_PASSWORD  the FTP password
+#   FTP_DIR       optional; the site folder as seen over FTP, usually  public_html/  (default)
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+    paths: ["public_html/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload changed files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./public_html/
+          server-dir: ${{ secrets.FTP_DIR || 'public_html/' }}
+          dangerous-clean-slate: false

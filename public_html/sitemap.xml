@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://xdesignbuild.com/</loc></url>
-<url><loc>https://xdesignbuild.com/services/</loc></url>
-<url><loc>https://xdesignbuild.com/portfolio/</loc></url>
-<url><loc>https://xdesignbuild.com/about/</loc></url>
-<url><loc>https://xdesignbuild.com/contact/</loc></url>
+<url><loc>https://xdesignbuild.com/</loc><lastmod>2026-11-20</lastmod></url>
+<url><loc>https://xdesignbuild.com/kitchen-remodeling/</loc><lastmod>2026-11-20</lastmod></url>
+<url><loc>https://xdesignbuild.com/bathroom-remodeling/</loc><lastmod>2026-11-20</lastmod></url>
+<url><loc>https://xdesignbuild.com/services/</loc><lastmod>2026-11-20</lastmod></url>
+<url><loc>https://xdesignbuild.com/portfolio/</loc><lastmod>2026-11-20</lastmod></url>
+<url><loc>https://xdesignbuild.com/about/</loc><lastmod>2026-11-20</lastmod></url>
+<url><loc>https://xdesignbuild.com/contact/</loc><lastmod>2026-11-20</lastmod></url>
 </urlset>
