@@ -1,5 +1,10 @@
-# X Design Build website
+# xdesignbuild.com
 
-Public website snapshot from the Hostinger files backup dated November 19, 2026. The HTML pages, robots.txt, and sitemap are available for editing. The ZIP also contains the website images under `assets/`.
+The public website for X Design Build. Everything in `public_html/` is what goes on Hostinger.
 
-The live contact form submits to a Hostinger PHP handler. Server-side handlers, configuration, other applications, and private data are outside this snapshot. Three favicon filenames referenced by the HTML were absent from the extracted files.
+- Edit pages in `public_html/` (each page is one self-contained HTML file).
+- `public_html/.htaccess` handles the 404 page, https/no-www, and redirects from old WordPress addresses.
+- `.github/workflows/deploy.yml` uploads changes to Hostinger when `main` changes (needs the FTP secrets listed in that file).
+
+Not in this repo (they stay on the server and are never deleted by the deploy):
+`quote.php` (estimate form email handler) and the photos under `/wp-content/uploads/`.
