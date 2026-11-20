@@ -1,0 +1,30 @@
+# One-time helper: copies the site's existing photos from the live server into the repo
+# so they can be edited. Safe to delete afterwards.
+name: Fetch live photos
+on:
+  push:
+    branches: [fetch-photos]
+    paths: [".github/photo-list.txt", ".github/workflows/fetch-photos.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          set -e
+          while read -r p; do
+            [ -z "$p" ] && continue
+            mkdir -p "photo-originals$(dirname "$p")"
+            curl -fsSL --retry 3 -A "Mozilla/5.0" "https://xdesignbuild.com$p" -o "photo-originals$p" || echo "FAILED $p"
+          done < .github/photo-list.txt
+          find photo-originals -type f | wc -l
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add photo-originals
+          git commit -m "Add copies of live site photos for editing" || exit 0
+          git push
